@@ -1,45 +1,46 @@
 name: POPQ CI TEST
 
 on:
-push:
-branches: [main, develop]
-pull_request:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
 
 permissions:
-contents: read
+  contents: read
 
 jobs:
-build:
-runs-on: ubuntu-latest
+  build:
+    runs-on: ubuntu-latest
 
-steps:
-  # 1. 프로젝트 코드 가져오기
-  - name: Checkout Repository
-    uses: actions/checkout@v7
+    steps:
+      # 1. 프로젝트 코드 가져오기
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
-  # 2. Java 21 설정
-  - name: Set up JDK 21
-    uses: actions/setup-java@v6
-    with:
-      java-version: '21'
-      distribution: temurin
-      cache: maven
+      # 2. Java 21 설정
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'maven'
 
-  # 3. Maven 실행 권한 설정
-  - name: Grant Maven Permission
-    run: chmod +x mvnw
+      # 3. Maven 실행 권한 설정
+      - name: Grant Maven Permission
+        run: chmod +x mvnw
 
-  # 4. Maven 빌드
-  - name: Build with Maven
-    run: ./mvnw -B -DskipTests package
+      # 4. Maven 빌드 (테스트 제외)
+      - name: Build with Maven
+        run: ./mvnw -B -DskipTests package
 
-  # 5. Mockito 단위 테스트 실행
-  - name: Run Unit Tests
-    run: |
-      ./mvnw -B \
-        -Dtest=OrderServiceTest,PaymentServiceTest,ReservationServiceTest \
-        test
+      # 5. Mockito 단위 테스트 실행
+      - name: Run Unit Tests
+        run: |
+          ./mvnw -B \
+            -Dtest=OrderServiceTest,PaymentServiceTest,ReservationServiceTest \
+            test
 
-  # 6. 생성된 JAR 파일 확인/ 빌드 결과 확인
-  - name: Check Build Result
-    run: ls -lh target/
+      # 6. 생성된 JAR 파일 확인 / 빌드 결과 확인
+      - name: Check Build Result
+        run: ls -lh target/
