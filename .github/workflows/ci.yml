@@ -41,4 +41,4 @@ jobs:
           SPRING_PROFILES_ACTIVE: test
           REDIS_HOST: localhost
           REDIS_PORT: 6379
-        run: ./mvnw clean package
+        run: ./mvnw clean package -Dspring.profiles.active=test
